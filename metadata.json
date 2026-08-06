@@ -1,0 +1,6 @@
+{
+  "name": "F1 Vision Analytics",
+  "description": "Immersive Formula One analytics platform with 3D circuits, live telemetry, AI insights, driver & constructor comparisons, and race weekend dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
