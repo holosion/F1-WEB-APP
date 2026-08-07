@@ -11,6 +11,7 @@ import { DriverPage } from './components/DriverPage.js';
 import { TeamPage } from './components/TeamPage.js';
 import { StandingsView } from './components/StandingsView.js';
 import { AdminPanel } from './components/AdminPanel.js';
+import { TeamsSection } from './components/TeamsSection.js';
 import { Driver, Constructor, Circuit, GrandPrix } from './types.js';
 import { Flag, Trophy, Compass, ShieldAlert, Cpu, Sparkles, ChevronRight, BarChart3, Radio, ArrowUpRight } from 'lucide-react';
 
@@ -185,6 +186,14 @@ export default function App() {
                 <Hero3DCar />
               </div>
             </div>
+
+            {/* Formula One Teams Showcase Section */}
+            <TeamsSection
+              onSelectTeam={(id) => {
+                setSelectedTeamId(id);
+                setActiveTab('teams');
+              }}
+            />
 
             {/* 3D Global Circuits Globe & Race Weekend Overview */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
