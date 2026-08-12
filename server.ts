@@ -16,6 +16,7 @@ import {
   getConstructorStandings,
   getWeather
 } from './server/f1Data.js';
+import logger from './server/logger.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -176,7 +177,7 @@ Question: ${question}`;
         source: 'Gemini 3.6 Flash & FastF1 Neural Engine'
       });
     } catch (err: any) {
-      console.error('Error generating AI telemetry insight:', err);
+      logger.error({ err }, 'Error generating AI telemetry insight');
       res.json({
         answer: `[F1 Telemetry Analytics]: Comparative stint analysis shows ${driver1 || 'NOR'} maintained 0.08s/lap better tyre degradation over the 15-lap stint with smoother steering input angles.`,
         confidence: 92,
@@ -244,7 +245,7 @@ Question: ${question}`;
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`🏎️ F1 Vision Analytics Server active on http://0.0.0.0:${PORT}`);
+    logger.info({ host: '0.0.0.0', port: PORT }, 'F1 Vision Analytics Server active');
   });
 }
 
