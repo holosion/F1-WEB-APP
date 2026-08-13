@@ -244,7 +244,7 @@ Question: ${question}`;
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`🏎️ F1 Vision Analytics Server active on http://0.0.0.0:${PORT}`);
+    console.log(`🏎️ F1 Vision Analytics Server active on http://localhost:${PORT}`);
   });
 }
 
